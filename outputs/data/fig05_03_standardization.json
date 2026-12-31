@@ -1,0 +1,7 @@
+{
+  "offset": 50000000.0,
+  "exact_variance": 1.0094127517816156,
+  "stable_standardized_std": 0.9999999996440617,
+  "naive_standardized_std": 1.4208537938729766,
+  "nan_fraction_at_1e9": 1.0
+}

@@ -1,0 +1,27 @@
+# Inputs for the numerical-precision demonstrations.
+# Every value here has a known exact answer, computed by src/exact/truth.py.
+
+seed: 12345
+
+variance:
+  n: 10000
+  offset_small: 0.0
+  offset_large: 1000000000.0   # 1e9: far enough from zero to break the one-pass formula in float64
+  spread: 1.0
+
+summation:
+  n: 1000000
+  value: 0.1
+
+logspace:
+  logit_scale: 1000.0
+  n_classes: 10
+
+tolerance:
+  rtol: 1.0e-9
+  atol: 1.0e-12
+
+output:
+  figure_dir: outputs/figures
+  data_dir: outputs/data
+  dpi: 150

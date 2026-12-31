@@ -1,0 +1,22 @@
+{
+  "variance (offset 1e9)": {
+    "naive": 254.6128055106752,
+    "stable": 1.0117665227746334e-08
+  },
+  "sum of 1e6 (float32)": {
+    "naive": 0.009583422456034683,
+    "stable": 1.4901160971803055e-08
+  },
+  "log(1 + x) x = 1e-16": {
+    "naive": 1.0,
+    "stable": 0.0
+  },
+  "product of 200 probabilities": {
+    "naive": null,
+    "stable": 1.2343391571882076e-16
+  },
+  "log-loss (confident wrong)": {
+    "naive": null,
+    "stable": 0.0
+  }
+}

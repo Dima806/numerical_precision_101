@@ -1,0 +1,123 @@
+{
+  "variance": [
+    {
+      "case": "mean of offset data (the mean is fine)",
+      "value": 1000000000.0016346,
+      "exact": 1000000000.0016346,
+      "rel_error": 0.0
+    },
+    {
+      "case": "variance one-pass (well scaled)",
+      "value": 1.0094127518374398,
+      "exact": 1.00941275183744,
+      "rel_error": 2.1997404383969015e-16
+    },
+    {
+      "case": "variance one-pass (offset 1e9)",
+      "value": -256.0,
+      "exact": 1.0094127521854346,
+      "rel_error": 254.6128055106752
+    },
+    {
+      "case": "variance two-pass (offset 1e9)",
+      "value": 1.0094127521854348,
+      "exact": 1.0094127521854346,
+      "rel_error": 2.199740437638542e-16
+    },
+    {
+      "case": "variance Welford (offset 1e9)",
+      "value": 1.0094127419725343,
+      "exact": 1.0094127521854346,
+      "rel_error": 1.0117665227746334e-08
+    }
+  ],
+  "summation": [
+    {
+      "case": "sum naive (float64)",
+      "value": 100000.00000133288,
+      "exact": 100000.0,
+      "rel_error": 1.3328826753422619e-11
+    },
+    {
+      "case": "sum pairwise (float64)",
+      "value": 99999.99999999977,
+      "exact": 100000.0,
+      "rel_error": 2.3283064365386965e-15
+    },
+    {
+      "case": "sum Kahan (float64)",
+      "value": 100000.0,
+      "exact": 100000.0,
+      "rel_error": 0.0
+    },
+    {
+      "case": "sum naive (float32)",
+      "value": 100958.34375,
+      "exact": 100000.00149011612,
+      "rel_error": 0.009583422456034683
+    },
+    {
+      "case": "sum pairwise (float32)",
+      "value": 100000.0859375,
+      "exact": 100000.00149011612,
+      "rel_error": 8.444738262225117e-07
+    },
+    {
+      "case": "sum Kahan (float32)",
+      "value": 100000.0,
+      "exact": 100000.00149011612,
+      "rel_error": 1.4901160971803055e-08
+    }
+  ],
+  "logspace": [
+    {
+      "case": "log-loss confident-wrong naive",
+      "value": Infinity,
+      "exact": 9000.0,
+      "rel_error": Infinity
+    },
+    {
+      "case": "log-loss confident-wrong stable",
+      "value": 9000.0,
+      "exact": 9000.0,
+      "rel_error": 0.0
+    },
+    {
+      "case": "log prob-product naive",
+      "value": -Infinity,
+      "exact": -9210.340371976183,
+      "rel_error": Infinity
+    },
+    {
+      "case": "log prob-product stable",
+      "value": -9210.34037197618,
+      "exact": -9210.340371976183,
+      "rel_error": 1.974942651501132e-16
+    }
+  ],
+  "cancellation": [
+    {
+      "case": "log(1+x) naive, x=1e-16",
+      "value": 0.0,
+      "exact": 1e-16,
+      "rel_error": 1.0
+    },
+    {
+      "case": "log1p(x) stable, x=1e-16",
+      "value": 1e-16,
+      "exact": 1e-16,
+      "rel_error": 0.0
+    }
+  ],
+  "flags": {
+    "softmax_naive_has_nan": true,
+    "softmax_stable_sums_to_one": true,
+    "softmax_naive_vs_stable_agree_on_small_logits": true,
+    "naive_standardized_all_finite": false,
+    "stable_standardized_all_finite": true,
+    "stable_standardized_has_unit_variance": true,
+    "0.1 + 0.2 == 0.3 (raw equality)": false,
+    "0.1 + 0.2 close to 0.3 (tolerance)": true,
+    "(0.1 + 0.2) - 0.3": 5.551115123125783e-17
+  }
+}
