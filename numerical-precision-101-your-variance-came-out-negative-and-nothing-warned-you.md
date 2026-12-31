@@ -4,8 +4,6 @@ Your own variance, sum and softmax can return a wrong answer with no error. Thre
 
 You have written this code. You take a variance the quick way, mean of squares minus square of the mean. You sum a few million rows. You run softmax over a batch of logits (a model's raw scores) to turn them into probabilities. None of it raised an error. Then the softmax came back full of NaN, the not-a-number value, the variance came back negative, and the million-row total was wrong in a digit you never checked. Floating point followed IEEE 754 exactly; nothing in it flags a wrong answer.
 
-Disclosure: this piece was drafted and edited with AI assistance; the code, data and figures are mine, and every number is measured against an exact answer.
-
 **Float arithmetic has finite precision and rounds at every step. The order you add in changes the result, and when the result is wrong, nothing flags it.**
 
 So I built an arena to measure the damage. Every input has an answer I know exactly, from Python's `fractions.Fraction`, which never rounds; I call it the oracle. I vary the four things that cause trouble: distance from zero, how wide the values spread, element count, and float32 against float64 (32 or 64 bits per number). Then I run the naive and the stable algorithm against that oracle, with one fixed seed.
